@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-alpine
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-alpine
+  template:
+    metadata:
+      labels:
+        app: test-alpine
+    spec:
+      containers:
+        - name: test-alpine
+          image: alpine:3.18
+          command: ["/bin/sh"]
+          args: ["-c", "echo 'Container started. Env is:'; echo $MY_SECRET; sleep 3600"]
+          env:
+            - name: MY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: my-secret
+                  key: password
